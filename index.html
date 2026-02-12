@@ -1,0 +1,140 @@
+<!DOCTYPE html><html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GRADE TOP – Global Brand</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js"></script>
+<style>
+:root{--c1:#3ef3ff;--c2:#32ff7e;--gold:#ffd44d;--dark:#020617}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif}
+body{background:#000;color:#fff;overflow-x:hidden}
+#stars{position:fixed;inset:0;background-image:radial-gradient(circle,#3ef3ff 1px,transparent 1px);background-size:120px 120px;animation:move 120s linear infinite;z-index:-1}
+@keyframes move{from{transform:translateY(0)}to{transform:translateY(-3000px)}}
+header{position:fixed;top:0;left:0;right:0;height:80px;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:space-between;padding:0 8%;z-index:999}
+.logo{display:flex;align-items:center;gap:12px}
+.logo div{font-size:28px;font-weight:900}
+nav a{color:#fff;margin:0 15px;text-decoration:none;font-weight:700}
+.cart{position:relative;cursor:pointer}
+.cart-count{position:absolute;top:-8px;left:-8px;background:red;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px}
+section{padding:120px 8%}
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center}
+.hero h1{font-size:60px;background:linear-gradient(90deg,var(--c1),var(--c2),var(--gold));-webkit-background-clip:text;color:transparent;margin-bottom:20px}
+.btn{padding:14px 32px;border-radius:40px;border:none;font-weight:800;cursor:pointer}
+.primary{background:linear-gradient(90deg,var(--c1),var(--c2));color:#000}
+.card{background:rgba(255,255,255,.05);padding:30px;border-radius:20px;position:relative;margin-bottom:30px}
+.info{position:absolute;top:15px;left:15px;border:2px solid var(--c1);width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.desc{display:none;margin-top:15px}
+.desc button{width:100%;margin-top:10px}
+#order{background:rgba(255,255,255,.05);padding:40px;border-radius:20px;max-width:600px;margin:auto}
+input,textarea{width:100%;padding:12px;margin-bottom:15px;border-radius:10px;border:none}
+footer{text-align:center;padding:50px 0;background:#000}
+.social a{margin:0 10px;font-size:24px;color:#888}
+.login-box{display:flex;gap:10px}
+</style>
+</head>
+<body>
+<div id="stars"></div>
+<header>
+<div class="logo">
+<div style="color:#ffd44d">GRADE</div>
+<div style="color:#3ef3ff">TOP</div>
+</div>
+<nav>
+<a href="#services">الخدمات</a>
+<a href="#order">التواصل</a>
+</nav>
+<div class="login-box">
+<button class="btn primary" onclick="googleLogin()">دخول Google</button>
+<button class="btn" onclick="logout()">خروج</button>
+<div class="cart" onclick="go('#cart')">
+<i class="fa-solid fa-cart-shopping"></i>
+<div class="cart-count" id="cartCount">0</div>
+</div>
+</div>
+</header>
+<section class="hero">
+<div>
+<h1>نرفع مشروعك لأقصى مستوى</h1>
+<button class="btn primary" onclick="go('#services')">شوف خدماتنا</button>
+</div>
+</section>
+<section id="services">
+<h2>خدماتنا</h2>
+<div class="card">
+<div class="info" onclick="toggle(this)">i</div>
+<h3>تصميم مواقع <span style="font-family:cursive;color:#ffd44d">الأعلى طلباً</span></h3>
+<div class="desc">
+<button class="btn primary" onclick="orderNow('تصميم مواقع')">اطلب الآن</button>
+<button class="btn" onclick="addToCart('تصميم مواقع')">أضف إلى السلة</button>
+</div>
+</div>
+<div class="card">
+<div class="info" onclick="toggle(this)">i</div>
+<h3>تسويق رقمي</h3>
+<div class="desc">
+<button class="btn primary" onclick="orderNow('تسويق رقمي')">اطلب الآن</button>
+<button class="btn" onclick="addToCart('تسويق رقمي')">أضف إلى السلة</button>
+</div>
+</div>
+<div class="card">
+<div class="info" onclick="toggle(this)">i</div>
+<h3>بيع القصص والكتب</h3>
+<div class="desc">
+<button class="btn primary" onclick="orderNow('قصص وكتب')">اطلب الآن</button>
+<button class="btn" onclick="addToCart('قصص وكتب')">أضف إلى السلة</button>
+</div>
+</div>
+<div class="card">
+<div class="info" onclick="toggle(this)">i</div>
+<h3>أدوات الذكاء الاصطناعي</h3>
+<div class="desc">
+<button class="btn primary" onclick="orderNow('ذكاء اصطناعي')">اطلب الآن</button>
+<button class="btn" onclick="addToCart('ذكاء اصطناعي')">أضف إلى السلة</button>
+</div>
+</div>
+</section>
+<section id="order">
+<h2>تأكيد الطلب</h2>
+<input id="name" placeholder="اسمك">
+<input id="email" placeholder="بريدك">
+<input id="service" placeholder="نوع الخدمة">
+<textarea id="details" placeholder="تفاصيل خاصة"></textarea>
+<button class="btn primary" onclick="sendOrder()">إرسال الطلب</button>
+<br><br>
+<a class="btn" style="background:#25D366;color:#000" href="https://wa.me/201556242150?text=مرحبا%20،%20لقد%20واجهت%20تأخر%20في%20الرد" target="_blank">اذا واجهت تأخر في الرد يمكنك الإرسال هنا</a>
+</section>
+<footer>
+<div class="social">
+<a href="https://www.youtube.com/@TOP_GRADE_SHOP" target="_blank"><i class="fa-brands fa-youtube"></i></a>
+<a href="https://tiktok.com/@top_grade_shop" target="_blank"><i class="fa-brands fa-tiktok"></i></a>
+<a href="https://www.instagram.com/top.grade.shop" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+</div>
+<p>© 2026 GRADE TOP</p>
+</footer>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+const firebaseConfig={apiKey:"AIzaSyApjGOEmRYLG5cOly6Dm8g9qSG9QkulB0I",authDomain:"top-grade-shop.firebaseapp.com",projectId:"top-grade-shop",appId:"1:934828605570:web:2ad4a1402a732ac59db49b"};
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+window.googleLogin=()=>{const provider=new GoogleAuthProvider();signInWithPopup(auth,provider)};
+window.logout=()=>{signOut(auth)};
+onAuthStateChanged(auth,user=>{if(user){localStorage.setItem("user",user.displayName||user.email)}});
+</script>
+<script>
+function toggle(el){el.parentElement.querySelector('.desc').style.display='block'}
+function go(id){document.querySelector(id).scrollIntoView({behavior:'smooth'})}
+let cart=JSON.parse(localStorage.getItem('cart')||'[]')
+document.getElementById('cartCount').innerText=cart.length
+function addToCart(item){cart.push(item);localStorage.setItem('cart',JSON.stringify(cart));document.getElementById('cartCount').innerText=cart.length}
+function orderNow(service){document.getElementById('service').value=service;go('#order')}
+function sendOrder(){
+const t=`الاسم: ${name.value}\nالخدمة: ${service.value}\nالبريد: ${email.value}\nالتفاصيل: ${details.value}`;
+window.open(`https://wa.me/201556242150?text=${encodeURIComponent(t)}`)
+}
+</script>
+</body>
+  </html>
